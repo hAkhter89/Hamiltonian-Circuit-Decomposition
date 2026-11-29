@@ -1,0 +1,29 @@
+Hamiltonian matrix:
+  [   0.0012  -0.078+0.488j  -0.383-1.159j  -0.393-0.606j ]
+  [ -0.078-0.488j   -0.9916  -0.280-1.175j   0.205-0.306j ]
+  [ -0.383+1.159j  -0.280+1.175j    0.4898   0.164+0.300j ]
+  [ -0.393+0.606j   0.205+0.306j   0.164-0.300j    0.6953 ]
+
+2 qubits: 16 of 16 Pauli strings are non-zero:
+  string      coeff
+  II         0.0487   <-- non-zero
+  IX         0.0429   <-- non-zero
+  IY        -0.3941   <-- non-zero
+  IZ         0.1969   <-- non-zero
+  XI        -0.0891   <-- non-zero
+  XX        -0.3364   <-- non-zero
+  XY        -0.2845   <-- non-zero
+  XZ        -0.2940   <-- non-zero
+  YI         0.7325   <-- non-zero
+  YX         0.8902   <-- non-zero
+  YY         0.0562   <-- non-zero
+  YZ         0.4265   <-- non-zero
+  ZI        -0.5439   <-- non-zero
+  ZX        -0.1209   <-- non-zero
+  ZY        -0.0938   <-- non-zero
+  ZZ         0.2996   <-- non-zero
+
+H = 0.0487*II + 0.0429*IX - 0.3941*IY + 0.1969*IZ - 0.0891*XI - 0.3364*XX - 0.2845*XY - 0.2940*XZ + 0.7325*YI + 0.8902*YX + 0.0562*YY + 0.4265*YZ - 0.5439*ZI - 0.1209*ZX - 0.0938*ZY + 0.2996*ZZ
+
+Rebuilt matrix matches the original.
+Agrees with qml.pauli_decompose.
