@@ -1,4 +1,4 @@
-# Hamiltonian matrix -> Pauli strings
+# (PROGRESS SO FAR) Hamiltonian matrix -> Pauli strings
 
 Takes a Hermitian 2^n x 2^n matrix and writes it as a weighted sum of Pauli strings,
 
