@@ -1,9 +1,6 @@
 """
-Results: matrix -> Pauli strings -> Trotter circuits -> errors, tables, graphs.
-
-    python results.py        (saves figures + a CSV table to ./results)
-
-Needs trotter.py and your decomposition file in the same folder.
+matrix -> Pauli strings -> Trotter circuits -> table csv, amd errpr graphs,
+executes all the functions.
 """
 
 import csv
@@ -37,7 +34,7 @@ n = 2
 T = 2.0  # total evolution time for the tables
 STEPS = [1, 2, 5, 10]  # step counts
 
-# step 1: matrix -> Pauli strings
+# matrix -> Pauli strings
 coeffs = decompose(H)
 terms = [(c, l) for l, c in coeffs.items() if abs(c) > 1e-10]  # [(coeff, label), ...]
 gates_terms = drop_identity(terms)  # identity term = global phase, no gates needed
@@ -46,7 +43,7 @@ print("Pauli terms from the matrix:")
 for c, l in terms:
     print(f"  {c:+.4f} * {l}")
 print(
-    f"\nrebuilt matrix matches H: {np.allclose(hamiltonian_matrix(terms, n), H, atol=1e-3)}"
+    f"\nrebuiling the matrix from these strings matches the original H: {np.allclose(hamiltonian_matrix(terms, n), H, atol=1e-3)}"
 )
 
 # 1. Compiler check

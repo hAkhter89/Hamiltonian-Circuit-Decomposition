@@ -1,10 +1,8 @@
 """
-Pauli-string compiler + Trotter-Suzuki circuits (PennyLane).
+Pauli-string compiler + Trotter-Suzuki circuits.
 
     exp(-i H t)  ~=  ( prod_j exp(-i c_j P_j t/r) )^r        (1st order)
 
-Convention: in a Pauli label such as "XYI", character i acts on wire i
-(left-to-right, matching the proposal).
 """
 
 import numpy as np
@@ -14,7 +12,7 @@ from scipy.linalg import expm
 PAULI = {"X": qml.PauliX, "Y": qml.PauliY, "Z": qml.PauliZ}
 
 
-# ---------------------------------------------------------------- Hamiltonian
+# Hamiltonian
 def pauli_op(label):
     """PennyLane operator for a Pauli string, e.g. "XZ" = X(0) @ Z(1)."""
     ops = [PAULI[c](i) for i, c in enumerate(label) if c != "I"]
@@ -34,7 +32,7 @@ def drop_identity(terms):
     return [(c, l) for c, l in terms if set(l) != {"I"}]
 
 
-# -------------------------------------------------- Pauli-string compiler
+# Pauli-string compiler
 def pauli_exp(label, theta):
     """Queue gates for exp(-i * theta * P):
     basis change -> CNOT ladder (parity) -> RZ(2*theta) -> undo."""
@@ -65,7 +63,7 @@ def pauli_exp(label, theta):
             qml.S(i)
 
 
-# ------------------------------------------------------------------ Trotter
+# Trotter
 def trotter_step(terms, dt, order=1):
     """One Trotter step of length dt."""
     if order == 1:  # each term once
@@ -86,7 +84,7 @@ def trotter_circuit(terms, t, steps, order=1):
         trotter_step(terms, t / steps, order)
 
 
-# ------------------------------------------------------------ Verification
+# Verification
 def circuit_unitary(terms, t, steps, order, n):
     return qml.matrix(
         lambda: trotter_circuit(terms, t, steps, order), wire_order=range(n)
